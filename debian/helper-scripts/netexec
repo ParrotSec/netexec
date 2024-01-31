@@ -1,0 +1,5 @@
+#!/bin/bash
+
+cd /usr/share/netexec
+env/bin/active
+netexec "$@"

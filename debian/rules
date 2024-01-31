@@ -1,0 +1,12 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@
+override_dh_auto_build:
+	virtualenv env
+	env/bin/python3 -m pip install . --no-cache-dir
+	env/bin/python3 -m pip cache purge
+	find env -name \*.so -exec rm -f {} \;
+	find env -name \*.so\.* -exec rm -f {} \;
+	py3clean .
+dh_auto_build:

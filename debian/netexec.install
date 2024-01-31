@@ -1,0 +1,3 @@
+nxc usr/share/netexec
+env usr/share/netexec
+debian/helper-scripts/netexec usr/bin/
