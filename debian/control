@@ -19,7 +19,7 @@ Package: netexec
 Architecture: all
 Depends:
  python3,
- python-virtualenv
+ python3-virtualenv
 Description: Network service exploitation tool
  NetExec (a.k.a nxc) is a network service exploitation tool
  that helps automate assessing the security of large networks.
