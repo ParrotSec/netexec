@@ -8,7 +8,8 @@ Build-Depends:
  python3,
  python3-pip,
  python3-virtualenv,
- git
+ git,
+ sed
 #Testsuite: autopkgtest-pkg-python
 Standards-Version: 4.6.2
 Homepage: https://www.netexec.wiki/

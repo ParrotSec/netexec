@@ -9,4 +9,5 @@ override_dh_auto_build:
 	find env -name \*.so -exec rm -f {} \;
 	find env -name \*.so\.* -exec rm -f {} \;
 	py3clean .
+	sed -i '1c\#!\/usr\/bin\/python3' env/bin/*
 dh_auto_build:
