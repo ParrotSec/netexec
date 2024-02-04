@@ -1,5 +1,5 @@
 #!/bin/bash
 
 cd /usr/share/netexec
-activate
+source env/bin/activate
 netexec "$@"
