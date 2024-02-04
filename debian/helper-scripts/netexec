@@ -2,4 +2,4 @@
 
 cd /usr/share/netexec
 source env/bin/activate
-netexec "$@"
+env/bin/netexec "$@"
