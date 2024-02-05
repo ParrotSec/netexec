@@ -1,3 +1,16 @@
+netexec (1.1.0-1parrot2) stable; urgency=medium
+
+  * Remove dh-sequence-python3
+  * Change runtime python3-venv to python-virtualenv
+  * Change pkg name from python-virtualenv to python3-virtualenv
+  * Fix interpreter problem in venv
+  * Correct executable name activate
+  * Correct the executable source
+  * Correct path of executing netexec
+  * Use compile method instead of virtual environment
+
+ -- Nong Hoang Tu <dmknght@parrotsec.org>  Mon, 05 Feb 2024 15:43:51 +0700
+
 netexec (1.1.0-1parrot1) unstable; urgency=medium
 
   * Initial release.
