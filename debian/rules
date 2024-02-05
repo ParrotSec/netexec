@@ -1,13 +1,11 @@
 #!/usr/bin/make -f
 
+export VIRTUAL_ENV = "/usr/share/netexec"
+
 %:
 	dh $@
 override_dh_auto_build:
-	virtualenv env
-	env/bin/python3 -m pip install . --no-cache-dir
-	env/bin/python3 -m pip cache purge
-	find env -name \*.so -exec rm -f {} \;
-	find env -name \*.so\.* -exec rm -f {} \;
-	py3clean .
-	sed -i '1c\#!\/usr\/bin\/python3' env/bin/*
+	python3 -m venv .
+	./bin/python3 -m pip install pyinstaller .
+	./bin/pyinstaller netexec.spec
 dh_auto_build:
