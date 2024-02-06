@@ -1,6 +1,14 @@
+netexec (1.1.0-0parrot3) UNRELEASED; urgency=medium
+
+  * Add missing build dependencies:
+  	+ libffi-dev
+  	+ libjpeg-dev
+
+ -- Lorenzo "Palinuro" Faletra <palinuro@parrotsec.org>  Tue, 06 Feb 2024 17:43:49 +0100
+
 netexec (1.1.0-0parrot2) lory-updates; urgency=medium
 
-  * Add libjpeg-dev required to build pillow.
+  * Add missing build dependencies.
 
  -- Lorenzo "Palinuro" Faletra <palinuro@parrotsec.org>  Tue, 06 Feb 2024 17:09:39 +0100
 
