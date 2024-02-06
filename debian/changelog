@@ -1,3 +1,9 @@
+netexec (1.1.0-0parrot1) lory; urgency=medium
+
+  * Build package for lory.
+
+ -- Lorenzo "Palinuro" Faletra <palinuro@parrotsec.org>  Tue, 06 Feb 2024 16:59:58 +0100
+
 netexec (1.1.0-1parrot2) stable; urgency=medium
 
   * Remove dh-sequence-python3
