@@ -1,3 +1,9 @@
+netexec (1.1.0-0parrot2) lory-updates; urgency=medium
+
+  * Add libjpeg-dev required to build pillow.
+
+ -- Lorenzo "Palinuro" Faletra <palinuro@parrotsec.org>  Tue, 06 Feb 2024 17:09:39 +0100
+
 netexec (1.1.0-0parrot1) lory; urgency=medium
 
   * Build package for lory.
