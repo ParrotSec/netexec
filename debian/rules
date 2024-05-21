@@ -1,9 +1,10 @@
 #!/usr/bin/make -f
 
+
 %:
 	dh $@
 override_dh_auto_build:
 	python3 -m venv .
-	./bin/python3 -m pip install pyinstaller . --no-build-isolation --debug
+	./bin/pip3 install pyinstaller . --verbose
 	./bin/pyinstaller netexec.spec
 dh_auto_build:
