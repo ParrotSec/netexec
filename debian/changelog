@@ -1,3 +1,27 @@
+netexec (1.1.1-0parrot3) parrot-updates; urgency=medium
+
+  * Add verbose to build command
+  * Enable better error logging for build
+  * Create a patch to fix build error
+  * New build rules to fix build error
+
+ -- Nong Hoang Tu <dmknght@parrotsec.org>  Tue, 21 May 2024 21:25:08 +0700
+
+netexec (1.1.1-0parrot2) parrot-updates; urgency=medium
+
+  * Add verbose to build command
+  * Enable better error logging for build
+  * Create a patch to fix build error
+  * New build rules to fix build error
+
+ -- Nong Hoang Tu <dmknght@parrotsec.org>  Tue, 21 May 2024 21:24:46 +0700
+
+netexec (1.1.1-0parrot1) stable; urgency=medium
+
+  * Update to 10/05/2024 to add patches
+
+ -- Nong Hoang Tu <dmknght@parrotsec.org>  Fri, 10 May 2024 10:49:49 +0700
+
 netexec (1.1.0-0parrot3) UNRELEASED; urgency=medium
 
   * Add missing build dependencies:
