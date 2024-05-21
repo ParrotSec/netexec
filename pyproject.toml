@@ -74,12 +74,7 @@ ruff = "=0.0.292"
 
 [build-system]
 requires = ["poetry-core>=1.2.0", "poetry-dynamic-versioning>=1.0.0,<2.0.0"]
-build-backend = "poetry_dynamic_versioning.backend"
-
-[tool.poetry-dynamic-versioning]
-enable = true
-pattern = "(?P<base>\\d+\\.\\d+\\.\\d+)"
-format = "{base}+{commit}"
+build-backend = "poetry.core.masonry.api"
 
 [tool.ruff]
 # Ruff doesn't enable pycodestyle warnings (`W`) or
