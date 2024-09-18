@@ -10,7 +10,7 @@ Build-Depends:
  python3-venv,
  libjpeg-dev,
  libffi-dev,
- rustc,
+ cargo,
  git
 #Testsuite: autopkgtest-pkg-python
 Standards-Version: 4.6.2
