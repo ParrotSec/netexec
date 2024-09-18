@@ -1,3 +1,9 @@
+netexec (1.2.0-0parrot1) lory-updates; urgency=medium
+
+  * New upstream version 1.2.0
+
+ -- Lorenzo "Palinuro" Faletra <palinuro@parrotsec.org>  Wed, 18 Sep 2024 12:25:01 +0200
+
 netexec (1.1.1-0parrot3) parrot-updates; urgency=medium
 
   * Add verbose to build command
