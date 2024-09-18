@@ -1,3 +1,9 @@
+netexec (1.2.0-0parrot3) lory-updates; urgency=medium
+
+  * Add rustc build-dep to properly build aardwolf library on arm64.
+
+ -- Lorenzo "Palinuro" Faletra <palinuro@parrotsec.org>  Wed, 18 Sep 2024 13:01:49 +0200
+
 netexec (1.2.0-0parrot2) lory-updates; urgency=medium
 
   * create netexec alias.
