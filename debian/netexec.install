@@ -1,1 +1,2 @@
 dist/nxc usr/bin/
+debian/helper-scripts/netexec usr/bin/
