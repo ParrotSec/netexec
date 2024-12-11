@@ -1,4 +1,4 @@
 version=4
-opts="filenamemangle=s/.*\/(.*)$/netexec-$1/,dversionmangle=s/[-+]\d+//,uversionmangle=s/^(\d+)$/0~$1/" \
-https://github.com/Pennyw0rth/NetExec/tags .*/(\d.*)\.tar\.gz
+opts=filenamemangle=s/.+\/v?(\d\S+)\.tar\.gz/netexec-$1\.tar\.gz/ \
+  https://github.com/Pennyw0rth/NetExec/tags .*/v?(\d\S+)\.tar\.gz
 
