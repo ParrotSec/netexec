@@ -1,3 +1,9 @@
+netexec (1.4.0-0parrot2) lory-updates; urgency=medium
+
+  * Add debian/upstream/metadata 
+
+ -- Maysec <155771205+MaycoSec@users.noreply.github.com>  Fri, 30 May 2025 21:36:43 -0400
+
 netexec (1.4.0-0parrot1) lory-updates; urgency=medium
 
   * New upstream version 1.4.0
