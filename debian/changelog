@@ -1,3 +1,9 @@
+netexec (1.4.0-0parrot3) lory-updates; urgency=medium
+
+  * Add "netexec" alias using symlink instead of a bash script. 
+
+ -- Maysec <155771205+MaycoSec@users.noreply.github.com>  Sun, 08 Jun 2025 15:18:41 -0400
+
 netexec (1.4.0-0parrot2) lory-updates; urgency=medium
 
   * Add debian/upstream/metadata 
