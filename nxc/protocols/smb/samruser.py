@@ -41,7 +41,7 @@ class UserSamrDump:
         if self.password is None:
             self.password = ""
 
-    def dump(self, requested_users=None):
+    def dump(self, requested_users=None, dump_path=None):
         # Try all requested protocols until one works.
         for protocol in self.protocols:
             try:
@@ -53,16 +53,17 @@ class UserSamrDump:
             self.logger.debug(f"Trying protocol {protocol}")
             self.rpc_transport = transport.SMBTransport(self.addr, port, r"\samr", self.username, self.password, self.domain, self.lmhash, self.nthash, self.aesKey, doKerberos=self.doKerberos, kdcHost=self.kdcHost, remote_host=self.host)
             try:
-                self.fetch_users(requested_users)
+                self.fetch_users(requested_users, dump_path)
                 break
             except Exception as e:
                 self.logger.debug(f"Connection with protocol {protocol} failed: {e}")
         return self.users
 
-    def fetch_users(self, requested_users):
+    def fetch_users(self, requested_users, dump_path):
         self.dce = DCERPC_v5(self.rpc_transport)
         self.dce.connect()
         self.dce.bind(samr.MSRPC_UUID_SAMR)
+        users = []
 
         # Setup Connection
         resp = samr.hSamrConnect2(self.dce)
@@ -78,10 +79,11 @@ class UserSamrDump:
         if resp2["ErrorCode"] != 0:
             raise Exception("Connect error")
 
+        domain_name = resp2["Buffer"]["Buffer"][0]["Name"]
         resp3 = samr.hSamrLookupDomainInSamServer(
             self.dce,
             serverHandle=resp["ServerHandle"],
-            name=resp2["Buffer"]["Buffer"][0]["Name"],
+            name=domain_name,
         )
         if resp3["ErrorCode"] != 0:
             raise Exception("Connect error")
@@ -132,11 +134,17 @@ class UserSamrDump:
                 # set these for the while loop
                 enumerationContext = enumerate_users_resp["EnumerationContext"]
                 status = enumerate_users_resp["ErrorCode"]
-        self.print_user_info(users)
+
+        self.logger.display(f"Enumerated {len(users)} local users: {domain_name}")
+        if dump_path:
+            self.logger.display(f"Writing {len(users)} local users to {dump_path}")
+            with open(dump_path, "w+") as file:
+                file.writelines(f"{user}\n" for user in users)
         self.dce.disconnect()
 
     def get_user_info(self, domain_handle, user_ids):
         self.logger.debug(f"Getting user info for users: {user_ids}")
+        self.logger.highlight(f"{'-Username-':<30}{'-Last PW Set-':<20}{'-BadPW-':<8}{'-Description-':<60}")
         users = []
 
         for user in user_ids:
@@ -160,16 +168,10 @@ class UserSamrDump:
             last_pw_set = old_large_int_to_datetime(user_info["PasswordLastSet"])
             if last_pw_set == "1601-01-01 00:00:00":
                 last_pw_set = "<never>"
-            users.append({"name": user_name, "description": user_description, "bad_pwd_count": bad_pwd_count, "last_pw_set": last_pw_set})
-
+            users.append(user_name)
+            self.logger.highlight(f"{user_name:<30}{last_pw_set:<20}{bad_pwd_count:<8}{user_description} ")
             samr.hSamrCloseHandle(self.dce, open_user_resp["UserHandle"])
         return users
-
-    def print_user_info(self, users):
-        self.logger.highlight(f"{'-Username-':<30}{'-Last PW Set-':<20}{'-BadPW-':<8}{'-Description-':<60}")
-        for user in users:
-            self.logger.debug(f"Full user info: {user}")
-            self.logger.highlight(f"{user['name']:<30}{user['last_pw_set']:<20}{user['bad_pwd_count']:<8}{user['description']} ")
 
 
 def old_large_int_to_datetime(large_int):
