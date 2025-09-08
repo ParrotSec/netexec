@@ -1,3 +1,9 @@
+netexec (1.4.0-0parrot4) lory-updates; urgency=medium
+
+  * Add bash autocompletion script
+
+ -- Maysec <155771205+MaycoSec@users.noreply.github.com>  Sun, 07 Sep 2025 20:29:49 -0400
+
 netexec (1.4.0-0parrot3) lory-updates; urgency=medium
 
   * Add "netexec" alias using symlink instead of a bash script. 
