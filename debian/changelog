@@ -1,3 +1,9 @@
+netexec (1.4.0-0parrot5) lory-updates; urgency=medium
+
+  * Add nxcdb binary ( Fixes #3)
+
+ -- Maysec <155771205+MaycoSec@users.noreply.github.com>  Wed, 29 Oct 2025 20:12:22 -0400
+
 netexec (1.4.0-0parrot4) lory-updates; urgency=medium
 
   * Add bash autocompletion script
