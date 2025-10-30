@@ -1,0 +1,57 @@
+Description: Adds pyinstaller spec file for nxcdb
+ Upstream doesn't have one yet. So this is needed so we can install it as a binary.
+Author: Maysec <maycon.cmoreira@protonmail.com>
+Bug-Parrot: https://gitlab.com/parrotsec/packages/netexec/-/issues/3 
+---
+This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
+--- /dev/null
++++ b/nxcdb.spec
+@@ -0,0 +1,48 @@
++# -*- mode: python ; coding: utf-8 -*-
++
++block_cipher = None
++
++
++a = Analysis(
++    ['nxc/nxcdb.py'],
++    pathex=["./nxc"],
++    binaries=[],
++    datas=[
++        ('./nxc/protocols', 'nxc/protocols'),
++        ('./nxc/data', 'nxc/data'),
++        ('./nxc/modules', 'nxc/modules')
++    ],
++    hiddenimports=[
++        'nxc',
++        'nxc.helpers',
++        'nxc.helpers.misc',
++        'nxc.nxcdb',
++    ],
++    hookspath=['./nxc/.hooks'],
++    runtime_hooks=[],
++    excludes=[],
++    win_no_prefer_redirects=False,
++    win_private_assemblies=False,
++    cipher=block_cipher,
++    noarchive=False
++)
++pyz = PYZ(a.pure)
++
++exe = EXE(
++    pyz,
++    a.scripts,
++    a.binaries,
++    a.zipfiles,
++    a.datas,
++    [],
++    name='nxcdb',
++    debug=False,
++    bootloader_ignore_signals=False,
++    strip=False,
++    upx=True,
++    upx_exclude=[],
++    runtime_tmpdir=None,
++    console=True,
++    icon=['nxc/data/nxc.ico'],
++)
++

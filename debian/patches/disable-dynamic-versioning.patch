@@ -1,0 +1,23 @@
+Description: Disables poetry-dynamic-versioning
+ poetry-dynamic-versioning tries to read .git, but because dpkg-source strips vcs information it won't be able to, resulting in a failed build.
+Author: Maysec <maycon.cmoreira@protonmail.com>
+---
+This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -66,13 +66,13 @@
+     "nxc/modules/*"
+ ]
+ packages = [{ include = "nxc" }]
+-version = "0.0.0" # Poetry placeholder, do not remove
++version = "1.4.0" # Poetry placeholder, do not remove
+ 
+ [tool.poetry.requires-plugins]
+ poetry-dynamic-versioning = { version = ">=1.7.0,<2.0.0", extras = ["plugin"] }
+ 
+ [tool.poetry-dynamic-versioning]
+-enable = true
++enable = false
+ style = "pep440"
+ pattern = "(?P<base>\\d+\\.\\d+\\.\\d+)"
+ format = "{base}+{distance}.{commit}"
