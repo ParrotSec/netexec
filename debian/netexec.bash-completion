@@ -1,6 +1,6 @@
 # bash completion for netexec                                  -*- shell-script -*-
 
-_nxc()
+_netexec()
 {
   local cur prev protocols protocol hosts
   COMPREPLY=()
@@ -34,12 +34,6 @@ _nxc()
 
   # Specific switch completions
   case "$protocol" in
-    ftp)
-      case "$prev" in
-        --port)
-            COMPREPLY=( $(compgen -W "21 2121 990" -- "$cur") ) ;;
-      esac
-      ;;
     ldap)
       case "$prev" in
         -d|--domain)
@@ -106,28 +100,29 @@ _nxc()
       esac
   esac
 
-  local passwords
-  local usernames
-  ## Prepare username and password suggestions for -u and -p
-  for f in "./creds.txt" "./creds"; do
-    if [[ -r "$f" ]]; then
-      #usernames=$(awk -F: 'NF >= 2 && $1 != "" {print $1}' "$f")
-      usernames=$(awk -F: '{ if (NF > 1) { split($1, a, " "); print a[length(a)] } }' "$f")
-      #passwords=$(awk -F: 'NF >= 2 && $2 != "" {print $2}' "$f")
-      passwords=$(awk -F: '{ if (NF > 1) { split($2, a, " "); print a[1] } }' "$f")
-      break
-    fi
-  done
 
-  if [[ "$prev" == "-u" || "$prev" == "--username" ]]; then
-    COMPREPLY=( $(compgen -W "$usernames" -- "$cur") )
-  fi
-  if [[ "$prev" == "-p" || "$prev" == "--password" ]]; then
-    COMPREPLY=( $(compgen -W "$passwords" -- "$cur") )
-  fi
+  ### This is too opionated - Will eventually refactor it to use nxcdb 
+  #local passwords
+  #local usernames
+  ## Prepare username and password suggestions for -u and -p
+  #for f in "./creds.txt" "./creds"; do
+  #  if [[ -r "$f" ]]; then
+  #    #usernames=$(awk -F: 'NF >= 2 && $1 != "" {print $1}' "$f")
+  #    usernames=$(awk -F: '{ if (NF > 1) { split($1, a, " "); print a[length(a)] } }' "$f")
+  #    #passwords=$(awk -F: 'NF >= 2 && $2 != "" {print $2}' "$f")
+  #    passwords=$(awk -F: '{ if (NF > 1) { split($2, a, " "); print a[1] } }' "$f")
+  #    break
+  #  fi
+  #done
+  #if [[ "$prev" == "-u" || "$prev" == "--username" ]]; then
+  #  COMPREPLY=( $(compgen -W "$usernames" -- "$cur") )
+  #fi
+  #if [[ "$prev" == "-p" || "$prev" == "--password" ]]; then
+  #  COMPREPLY=( $(compgen -W "$passwords" -- "$cur") )
+  #fi
 
 }
 
-complete -o bashdefault -o default -F _nxc nxc netexec
+complete -o bashdefault -o default -F _netexec netexec
 
 # ex: filetype=sh

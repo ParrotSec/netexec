@@ -1,3 +1,29 @@
+netexec (1.5.0-0parrot4) echo-updates; urgency=medium
+
+  * Fix missing hidden imports that cause issues with the certipy-find module 
+
+ -- Maysec <maycon.cmoreira@protonmail.com>  Sun, 01 Feb 2026 12:27:29 -0400
+
+netexec (1.5.0-0parrot3) echo-updates; urgency=medium
+
+  * Use the package's version as the git commit version (applied via a patch)
+
+ -- Maysec <maycon.cmoreira@protonmail.com>  Sun, 25 Jan 2026 20:20:50 -0400
+
+netexec (1.5.0-0parrot2) echo-updates; urgency=medium
+
+  * Remove username/password bash completion
+  * Fix bug where "nxc" completion would only appear after typing "netexec"
+
+ -- Maysec <maycon.cmoreira@protonmail.com>  Sun, 25 Jan 2026 16:35:04 -0400
+
+netexec (1.5.0-0parrot1) echo-updates; urgency=medium
+
+  * New upstream version 1.5.0
+  * Add proper maintainer and uploaders fields in d/control.
+
+ -- Maysec <maycon.cmoreira@protonmail.com>  Tue, 13 Jan 2026 15:48:40 -0400
+
 netexec (1.4.0-0parrot5) lory-updates; urgency=medium
 
   * Add nxcdb binary ( Fixes #3)

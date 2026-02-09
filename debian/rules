@@ -1,6 +1,5 @@
 #!/usr/bin/make -f
 
-
 %:
 	dh $@ --with bash-completion
 
@@ -15,5 +14,8 @@ override_dh_clean:
 	# Clean virtualenv files
 	rm -rf lib lib64 include share pyvenv.cfg
 	dh_clean
-dh_auto_build:
 
+override_dh_bash-completion:
+	dh_bash-completion
+	# Sadly, dh-sequence-bash-completion doesn't automatically install binaries that don't match to a binary package.
+	cp $(CURDIR)/debian/nxc.bash-completion $(CURDIR)/debian/netexec/usr/share/bash-completion/completions/nxc

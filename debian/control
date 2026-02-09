@@ -1,7 +1,9 @@
 Source: netexec
 Section: net
 Priority: optional
-Maintainer: Nong Hoang Tu <dmknght@parrotsec.org>
+Maintainer: Parrot Team <team@parrotsec.org>
+Uploaders: Nong Hoang Tu <dmknght@parrotsec.org>,
+           Maysec <maycon.cmoreira@protonmail.com>
 Rules-Requires-Root: no
 Build-Depends:
  debhelper-compat (= 13),
