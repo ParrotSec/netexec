@@ -1,0 +1,25 @@
+Description: Set commit version as the debian version 
+ In a normal case, the output of nxc --version will show both the tool's version, but also the commit it was last generated from. However, in parrot, we don't have the git history or even the entire .git directory. This patch adds the debian version instead.
+Author: Maysec <maycon.cmoreira@protonmail.com>
+---
+This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
+--- a/nxc/cli.py
++++ b/nxc/cli.py
+@@ -12,7 +12,7 @@
+ from nxc.helpers.args import DisplayDefaultsNotNone
+ from nxc.logger import nxc_logger, setup_debug_logging
+ import importlib.metadata
+-
++import subprocess
+ 
+ def gen_cli_args():
+     setup_debug_logging()
+@@ -22,7 +22,7 @@
+         DISTANCE, COMMIT = COMMIT.split(".")
+     except ValueError:
+         VERSION = importlib.metadata.version("netexec")
+-        COMMIT = ""
++        COMMIT =  subprocess.run(["dpkg-query","-W","-f=${Version}","netexec"], capture_output=True, text=True).stdout
+         DISTANCE = ""
+     CODENAME = "Yippie-Ki-Yay"
+ 

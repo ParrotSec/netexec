@@ -1,3 +1,5 @@
 #restore-old-poetry-backend
+add-missing-hidden-imports.patch
+use-parrot-version-as-commit-version.patch
 nxcdb-spec.patch
 disable-dynamic-versioning.patch
