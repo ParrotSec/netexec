@@ -1,3 +1,13 @@
+netexec (1.5.1-0parrot1) echo-updates; urgency=high
+
+  * New upstream version 1.5.1
+  * Remove deprecated patch "add-missing-hidden-imports.patch"
+  [ Upstream ]
+    * Fix an arbitrary file write vulnerability in the spider_plus module
+
+
+ -- Maysec <maycon.cmoreira@protonmail.com>  Tue, 24 Feb 2026 18:32:56 +0000
+
 netexec (1.5.0-0parrot4) echo-updates; urgency=medium
 
   * Fix missing hidden imports that cause issues with the certipy-find module 
