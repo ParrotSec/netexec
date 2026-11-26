@@ -1,3 +1,9 @@
+netexec (1.5.1-0parrot2) echo-updates; urgency=medium
+
+  * chore: migrate watch file to version 5
+
+ -- Dario "danterolle" Camonita <danterolle@parrotsec.org>  Thu, 26 Nov 2026 10:58:33 +0200
+
 netexec (1.5.1-0parrot1) echo-updates; urgency=high
 
   * New upstream version 1.5.1
