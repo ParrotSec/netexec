@@ -1,0 +1,21 @@
+From: Dario Camonita <danterolle@parrotsec.org>
+Date: Fri, 27 Nov 2026 13:45:43 +0000
+Subject: fix: match certipy git dependency name
+
+---
+ pyproject.toml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pyproject.toml b/pyproject.toml
+index 96761d8..6755902 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -44,7 +44,7 @@ dependencies = [
+     "terminaltables>=3.1.0",
+     "xmltodict>=0.13.0",
+     # Git Dependencies
+-    "certipy-ad @ git+https://github.com/Pennyw0rth/Certipy",
++    "certipy-nxc @ git+https://github.com/Pennyw0rth/Certipy",
+     "impacket @ git+https://github.com/fortra/impacket",
+     "oscrypto @ git+https://github.com/wbond/oscrypto",
+     "pynfsclient @ git+https://github.com/Pennyw0rth/NfsClient",

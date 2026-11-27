@@ -1,11 +1,18 @@
-Description: Disables poetry-dynamic-versioning
- poetry-dynamic-versioning tries to read .git, but because dpkg-source strips vcs information it won't be able to, resulting in a failed build.
+From: Maysec <maycon.cmoreira@protonmail.com>
+Date: Fri, 27 Nov 2026 15:45:26 +0200
+Subject: Disables poetry-dynamic-versioning
+
+poetry-dynamic-versioning tries to read .git, but because dpkg-source strips vcs information it won't be able to, resulting in a failed build.
 Author: Maysec <maycon.cmoreira@protonmail.com>
 ---
-This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
+ pyproject.toml | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pyproject.toml b/pyproject.toml
+index f03162a..96761d8 100644
 --- a/pyproject.toml
 +++ b/pyproject.toml
-@@ -67,13 +67,13 @@
+@@ -67,13 +67,13 @@ include = [
      "nxc/modules/*"
  ]
  packages = [{ include = "nxc" }]

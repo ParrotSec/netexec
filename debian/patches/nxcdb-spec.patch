@@ -1,9 +1,19 @@
-Description: Adds pyinstaller spec file for nxcdb
- Upstream doesn't have one yet. So this is needed so we can install it as a binary.
-Author: Maysec <maycon.cmoreira@protonmail.com>
+From: Maysec <maycon.cmoreira@protonmail.com>
+Date: Fri, 27 Nov 2026 15:45:26 +0200
+Subject: Adds pyinstaller spec file for nxcdb
+
 Bug-Parrot: https://gitlab.com/parrotsec/packages/netexec/-/issues/3 
+
+Upstream doesn't have one yet. So this is needed so we can install it as a binary.
+Bug-Parrot: https://gitlab.com/parrotsec/packages/netexec/-/issues/3
 ---
-This patch header follows DEP-3: http://dep.debian.net/deps/dep3/
+ nxcdb.spec | 48 ++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 48 insertions(+)
+ create mode 100644 nxcdb.spec
+
+diff --git a/nxcdb.spec b/nxcdb.spec
+new file mode 100644
+index 0000000..9fab29a
 --- /dev/null
 +++ b/nxcdb.spec
 @@ -0,0 +1,48 @@
