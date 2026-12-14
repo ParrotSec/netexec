@@ -8,10 +8,10 @@ Author: Maysec <maycon.cmoreira@protonmail.com>
  nxc/cli.py | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nxc/cli.py b/nxc/cli.py
-index 01d4ef4..bd23046 100755
---- a/nxc/cli.py
-+++ b/nxc/cli.py
+Index: netexec/nxc/cli.py
+===================================================================
+--- netexec.orig/nxc/cli.py
++++ netexec/nxc/cli.py
 @@ -12,7 +12,7 @@ from nxc.helpers.logger import highlight
  from nxc.helpers.args import DisplayDefaultsNotNone
  from nxc.logger import nxc_logger, setup_debug_logging
