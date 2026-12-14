@@ -8,7 +8,7 @@ export CARGO_HOME := $(CURDIR)/debian/cargo-home
 
 
 override_dh_auto_build:
-	python3 -m venv .
+	python3 -m venv --system-site-packages .
 	./bin/pip3 install pyinstaller . --verbose
 	./bin/pyinstaller netexec.spec
 	./bin/pyinstaller nxcdb.spec

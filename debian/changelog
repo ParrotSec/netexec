@@ -1,3 +1,9 @@
+netexec (1.5.1-0parrot6) echo; urgency=medium
+
+  * Use python3-aardwolf instead of rebuilding aardwolf with pip.
+
+ -- Lorenzo "Palinuro" Faletra <palinuro@parrotsec.org>  Mon, 14 Dec 2026 16:56:11 +0100
+
 netexec (1.5.1-0parrot5) echo; urgency=medium
 
   * Use a writable Cargo home in the build tree.
