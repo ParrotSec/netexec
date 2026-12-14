@@ -1,3 +1,9 @@
+netexec (1.5.1-0parrot5) echo; urgency=medium
+
+  * Use a writable Cargo home in the build tree.
+
+ -- Lorenzo "Palinuro" Faletra <palinuro@parrotsec.org>  Mon, 14 Dec 2026 16:07:17 +0100
+
 netexec (1.5.1-0parrot4) echo; urgency=medium
 
   * Rebuild package. 

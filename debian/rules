@@ -1,5 +1,8 @@
 #!/usr/bin/make -f
 
+export HOME := $(CURDIR)/debian/home
+export CARGO_HOME := $(CURDIR)/debian/cargo-home
+
 %:
 	dh $@ --with bash-completion
 
@@ -11,8 +14,8 @@ override_dh_auto_build:
 	./bin/pyinstaller nxcdb.spec
 
 override_dh_clean:
-	# Clean virtualenv files
-	rm -rf lib lib64 include share pyvenv.cfg
+	# Clean virtualenv and build cache files
+	rm -rf lib lib64 include share pyvenv.cfg debian/home debian/cargo-home
 	dh_clean
 
 override_dh_bash-completion:

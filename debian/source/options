@@ -1,1 +1,3 @@
 extend-diff-ignore = "^[^/]*[.]egg-info/"
+tar-ignore = debian/home
+tar-ignore = debian/cargo-home
